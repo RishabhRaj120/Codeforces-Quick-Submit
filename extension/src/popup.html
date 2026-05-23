@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CF Quick Submit</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <img src="../assets/icon48.png" alt="" width="32" height="32">
+        <div>
+          <h1>CF Quick Submit</h1>
+          <p>Problem code autofill</p>
+        </div>
+      </header>
+
+      <label class="toggle">
+        <input id="enabled" type="checkbox">
+        <span>Autofill problem code</span>
+      </label>
+
+      <section class="status">
+        <span class="label">Last detected</span>
+        <strong id="last-code">None yet</strong>
+        <a id="last-link" href="#" target="_blank" rel="noreferrer">Open problem</a>
+        <small id="last-time"></small>
+      </section>
+
+      <button id="clear" type="button">Clear detected problem</button>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

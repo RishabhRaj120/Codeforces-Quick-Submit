@@ -1,0 +1,33 @@
+<svg width="960" height="420" viewBox="0 0 960 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">CF Quick Submit preview</title>
+  <desc id="desc">A stylized browser preview showing a Codeforces submit form with the problem field filled silently.</desc>
+  <rect width="960" height="420" rx="28" fill="#0F172A"/>
+  <rect x="28" y="28" width="904" height="364" rx="20" fill="#F8FAFC"/>
+  <rect x="28" y="28" width="904" height="58" rx="20" fill="#E5E7EB"/>
+  <circle cx="62" cy="57" r="8" fill="#EF4444"/>
+  <circle cx="90" cy="57" r="8" fill="#F59E0B"/>
+  <circle cx="118" cy="57" r="8" fill="#22C55E"/>
+  <rect x="156" y="45" width="520" height="24" rx="12" fill="#FFFFFF"/>
+  <text x="180" y="62" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#64748B">codeforces.com/problemset/submit</text>
+
+  <rect x="82" y="126" width="360" height="210" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="112" y="168" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#111827">Submit solution</text>
+  <text x="112" y="218" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#111827">Problem</text>
+  <rect x="206" y="196" width="166" height="34" rx="4" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="224" y="219" font-family="Consolas, monospace" font-size="18" fill="#111827">2222D</text>
+  <text x="112" y="274" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#111827">Language</text>
+  <rect x="206" y="252" width="196" height="34" rx="4" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="224" y="275" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#111827">GNU G++17</text>
+
+  <rect x="500" y="126" width="378" height="210" rx="12" fill="#111827"/>
+  <text x="532" y="172" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Tiny helper, narrow purpose</text>
+  <rect x="532" y="204" width="250" height="30" rx="15" fill="#1D4ED8"/>
+  <text x="552" y="225" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#FFFFFF">Autofills only the problem code</text>
+  <rect x="532" y="248" width="220" height="30" rx="15" fill="#15803D"/>
+  <text x="552" y="269" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#FFFFFF">No tracking, local storage</text>
+  <rect x="532" y="292" width="300" height="30" rx="15" fill="#475569"/>
+  <text x="552" y="313" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#FFFFFF">No solution generation or auto-submit</text>
+
+  <path d="M418 214 C455 214 462 214 490 214" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>
+  <path d="M478 199 L496 214 L478 229" stroke="#2563EB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
