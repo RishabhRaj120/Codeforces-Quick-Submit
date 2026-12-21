@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "CF Quick Submit",
-  "version": "0.1.1",
-  "description": "Autofills the Codeforces problem code on submit pages from the problem you just viewed.",
+  "version": "1.0.0",
+  "description": "Automatically fills the Codeforces problem code on submit pages from the problem you just viewed.",
   "icons": {
     "16": "assets/icon16.png",
     "48": "assets/icon48.png",
@@ -23,7 +23,8 @@
   "content_scripts": [
     {
       "matches": [
-        "https://codeforces.com/*"
+        "https://codeforces.com/*",
+        "https://*.codeforces.com/*"
       ],
       "js": [
         "src/core.js",

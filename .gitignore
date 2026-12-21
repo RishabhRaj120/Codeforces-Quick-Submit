@@ -1,4 +1,6 @@
+backup/
 dist/*.zip
+*.zip
 *.crx
 *.pem
 node_modules/

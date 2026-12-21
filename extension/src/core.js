@@ -1,28 +1,40 @@
 (function exposeCore(root) {
   "use strict";
 
+  const DEFAULT_ORIGIN = "https://codeforces.com";
+  const PROBLEM_CODE_RE = /^(\d+)([A-Z0-9]+)$/;
+
   function toUrl(input) {
     try {
-      return new URL(String(input), "https://codeforces.com");
+      return new URL(String(input), DEFAULT_ORIGIN);
     } catch (_error) {
       return null;
     }
   }
 
   function isCodeforcesHost(hostname) {
-    return hostname === "codeforces.com" || hostname.endsWith(".codeforces.com");
+    const host = String(hostname || "").toLowerCase();
+    return host === "codeforces.com" || host.endsWith(".codeforces.com");
   }
 
   function cleanProblemIndex(index) {
-    return decodeURIComponent(String(index || ""))
-      .replace(/[^a-z0-9]/gi, "")
-      .toUpperCase();
+    let raw = String(index || "");
+    try {
+      raw = decodeURIComponent(raw);
+    } catch (_error) {
+      // Keep raw string if it contains malformed percent-encoding.
+    }
+    return raw.replace(/[^a-z0-9]/gi, "").toUpperCase();
   }
 
   function cleanProblemCode(code) {
-    return decodeURIComponent(String(code || ""))
-      .replace(/[^a-z0-9]/gi, "")
-      .toUpperCase();
+    let raw = String(code || "");
+    try {
+      raw = decodeURIComponent(raw);
+    } catch (_error) {
+      // Keep raw string if it contains malformed percent-encoding.
+    }
+    return raw.replace(/[^a-z0-9]/gi, "").toUpperCase();
   }
 
   function buildProblemCode(contestId, index) {
@@ -32,6 +44,19 @@
       return "";
     }
     return `${cleanContestId}${cleanIndex}`;
+  }
+
+  function parseProblemCode(code) {
+    const cleaned = cleanProblemCode(code);
+    const match = cleaned.match(PROBLEM_CODE_RE);
+    if (!match) {
+      return null;
+    }
+    return {
+      code: cleaned,
+      contestId: match[1],
+      index: match[2]
+    };
   }
 
   function detectProblemFromUrl(input) {
@@ -120,22 +145,124 @@
 
     for (const key of keys) {
       const value = url.searchParams.get(key);
-      const code = cleanProblemCode(value);
-      if (/^\d+[A-Z0-9]+$/.test(code)) {
-        return code;
+      if (!value) {
+        continue;
+      }
+      const parsed = parseProblemCode(value);
+      if (parsed) {
+        return parsed.code;
       }
     }
 
     return "";
   }
 
+  function canonicalizeProblemUrl(input) {
+    const url = toUrl(input);
+    if (!url || !isCodeforcesHost(url.hostname)) {
+      return "";
+    }
+    url.hash = "";
+    url.searchParams.delete("cfqsProblem");
+    return url.href;
+  }
+
+  function shouldUseProblemForSubmitPage(submitPage, problem) {
+    if (!submitPage || !problem || !problem.code) {
+      return false;
+    }
+
+    if (submitPage.kind === "problemset") {
+      return problem.kind !== "gym" && problem.kind !== "group";
+    }
+
+    if (submitPage.kind === "group") {
+      if (problem.kind !== "group") {
+        return false;
+      }
+      if (submitPage.groupId && problem.groupId && submitPage.groupId.toLowerCase() !== problem.groupId.toLowerCase()) {
+        return false;
+      }
+      return !submitPage.contestId || !problem.contestId || submitPage.contestId === problem.contestId;
+    }
+
+    if (submitPage.kind === "gym") {
+      if (problem.kind !== "gym") {
+        return false;
+      }
+      return !submitPage.contestId || !problem.contestId || submitPage.contestId === problem.contestId;
+    }
+
+    // contest submit page: allow contest and problemset problems from the same contestId
+    if (problem.kind === "gym" || problem.kind === "group") {
+      return false;
+    }
+    return !submitPage.contestId || !problem.contestId || submitPage.contestId === problem.contestId;
+  }
+
+  function isCodeValidForSubmitPage(code, submitPage) {
+    const parsed = parseProblemCode(code);
+    if (!parsed) {
+      return false;
+    }
+    if (!submitPage || !submitPage.contestId) {
+      return true;
+    }
+    return parsed.contestId === submitPage.contestId;
+  }
+
+  function extractProblemIndex(code, contestId) {
+    const parsed = parseProblemCode(code);
+    if (!parsed) {
+      return "";
+    }
+    if (contestId && parsed.contestId !== String(contestId)) {
+      return "";
+    }
+    return parsed.index;
+  }
+
+  function buildSubmitUrl(problem, origin) {
+    if (!problem || !problem.code) {
+      return "";
+    }
+
+    let baseOrigin = DEFAULT_ORIGIN;
+    if (origin) {
+      const parsedOrigin = toUrl(origin);
+      if (parsedOrigin && isCodeforcesHost(parsedOrigin.hostname)) {
+        baseOrigin = parsedOrigin.origin;
+      }
+    }
+
+    let path = "/problemset/submit";
+    if (problem.kind === "group" && problem.groupId && problem.contestId) {
+      path = `/group/${encodeURIComponent(problem.groupId)}/contest/${encodeURIComponent(problem.contestId)}/submit`;
+    } else if (problem.kind === "gym" && problem.contestId) {
+      path = `/gym/${encodeURIComponent(problem.contestId)}/submit`;
+    } else if (problem.kind === "contest" && problem.contestId) {
+      path = `/contest/${encodeURIComponent(problem.contestId)}/submit`;
+    }
+
+    const url = new URL(path, baseOrigin);
+    url.searchParams.set("cfqsProblem", cleanProblemCode(problem.code));
+    return url.href;
+  }
+
   const api = {
     buildProblemCode,
+    buildSubmitUrl,
+    canonicalizeProblemUrl,
     cleanProblemCode,
     cleanProblemIndex,
     detectProblemCodeFromSearch,
     detectProblemFromUrl,
-    detectSubmitPage
+    detectSubmitPage,
+    extractProblemIndex,
+    isCodeValidForSubmitPage,
+    isCodeforcesHost,
+    parseProblemCode,
+    shouldUseProblemForSubmitPage
   };
 
   root.CFQuickSubmitCore = api;

@@ -9,28 +9,45 @@
   <body>
     <main class="popup">
       <header class="header">
-        <img src="../assets/icon48.png" alt="" width="32" height="32">
-        <div>
-          <h1>CF Quick Submit</h1>
-          <p>Problem code autofill</p>
+        <img src="../assets/icon48.png" alt="CF Quick Submit logo" width="36" height="36">
+        <div class="header-text">
+          <div class="title-row">
+            <h1>CF Quick Submit</h1>
+            <span id="version" class="version"></span>
+          </div>
+          <p>Auto-fills Codeforces problem code</p>
         </div>
       </header>
 
-      <label class="toggle">
-        <input id="enabled" type="checkbox">
-        <span>Autofill problem code</span>
+      <label class="toggle-card" for="enabled">
+        <span class="toggle-copy">
+          <strong>Auto-fill enabled</strong>
+          <small>Remembers the last viewed problem</small>
+        </span>
+        <span class="switch">
+          <input id="enabled" type="checkbox">
+          <span class="slider" aria-hidden="true"></span>
+        </span>
       </label>
 
-      <section class="status">
-        <span class="label">Last detected</span>
+      <section class="status" aria-live="polite">
+        <div class="status-head">
+          <span class="label">Last detected</span>
+          <span id="kind-badge" class="badge" hidden></span>
+        </div>
         <strong id="last-code">None yet</strong>
-        <a id="last-link" href="#" target="_blank" rel="noreferrer">Open problem</a>
+        <a id="last-link" href="#" target="_blank" rel="noreferrer" hidden>Open problem</a>
         <small id="last-time"></small>
+        <p id="empty-hint" class="empty-hint">Open any Codeforces problem and it will be ready here automatically.</p>
       </section>
 
-      <button id="clear" type="button">Clear detected problem</button>
+      <div class="actions">
+        <a id="open-submit" class="btn btn-primary" href="#" target="_blank" rel="noreferrer" aria-disabled="true">Go to Submit</a>
+        <button id="clear" class="btn btn-secondary" type="button" disabled>Clear</button>
+      </div>
     </main>
 
+    <script src="core.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

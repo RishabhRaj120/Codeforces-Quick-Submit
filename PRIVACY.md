@@ -1,7 +1,18 @@
-# Privacy Policy
+# Privacy Policy — CF Quick Submit
 
-CF Quick Submit does not collect, sell, transmit, or share user data.
+**Effective Date:** December 22, 2026
 
-The extension stores the last detected Codeforces problem code, title, URL, and timestamp locally in Chrome extension storage so it can autofill the submit form. This data stays on the user's device and is not sent to any server.
+CF Quick Submit is built to be completely private and local-only.
 
-The extension does not generate solution code, submit forms, read source code, or access websites outside `https://codeforces.com/*`.
+## Data Storage
+The extension uses Chrome's local storage (`chrome.storage.local`) solely to save:
+- Whether autofill is turned on or off
+- The most recently viewed Codeforces problem code, title, page type, canonical URL, and timestamp
+
+## Data Collection & Sharing
+- We do **not** collect, transmit, sell, or share any personal information or browsing history.
+- We do **not** use analytics, tracking pixels, ads, or remote servers.
+- All code runs 100% locally inside your browser on `codeforces.com` and `*.codeforces.com` pages.
+
+## Deleting Your Data
+You can clear the saved problem at any time by clicking **Clear** in the extension popup, or remove all data by uninstalling the extension.
